@@ -33,7 +33,7 @@ Input::Input()
 		{ PeripheralType::pad,   PAD_INPUT_LEFT },
 	};
 	m_table["p1_up"] = {
-		{ PeripheralType::keybd, KEY_INPUT_W },     // スペースにするならここを KEY_INPUT_SPACE に
+		{ PeripheralType::keybd, KEY_INPUT_W },     
 		{ PeripheralType::pad,   PAD_INPUT_UP },
 	};
 	m_table["p1_weak"] = {

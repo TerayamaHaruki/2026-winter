@@ -125,6 +125,22 @@ void Fighter1::Update(Input& input)
 		m_attackH = 20.0f;        
 		m_attackOffsetY = 20.0f; 
 	}
+	// しゃがみ強
+	else if (strongTriggered && m_isAttacking == false && m_air == false && m_isCrouching == true)
+	{
+		m_isAttacking = true;
+		m_isStrongAttack = true;
+		m_attackFrame = 0;
+		m_attackHit = false;
+		// 強攻撃のデータ
+		m_attackActiveStart = 10;
+		m_attackActiveEnd = 14;
+		m_attackTotal = 35;
+		m_attackDamage = 8;
+		m_attackW = 40.0f;
+		m_attackH = 25.0f;
+		m_attackOffsetY = 15.0f;
+	}
 	// 空中弱
 	else if (weakTriggered && m_isAttacking == false && m_air == true)
 	{
@@ -140,6 +156,22 @@ void Fighter1::Update(Input& input)
 		m_attackDamage = 7;
 		m_attackW = 30.0f;
 		m_attackH = 20.0f;
+		m_attackOffsetY = 45.0f;
+	}
+	// 空中強
+	else if (strongTriggered && m_isAttacking == false && m_air == true)
+	{
+		m_isAttacking = true;
+		m_isStrongAttack = true;
+		m_attackFrame = 0;
+		m_attackHit = false;
+		//空中強
+		m_attackActiveStart = 8;
+		m_attackActiveEnd = 16;
+		m_attackTotal = 30;
+		m_attackDamage = 12;
+		m_attackW = 40.0f;
+		m_attackH = 25.0f;
 		m_attackOffsetY = 45.0f;
 	}
 	
