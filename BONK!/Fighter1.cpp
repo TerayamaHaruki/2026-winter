@@ -192,7 +192,7 @@ void Fighter1::Update(Input& input)
 	}
 
 	// ガード
-	if (m_air == false && false && m_isAttacking == false && backPressed)
+	if (m_air == false && m_isAttacking == false && backPressed)
 	{
 		m_isGuarding = true;
 
