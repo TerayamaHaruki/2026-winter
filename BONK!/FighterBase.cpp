@@ -1,5 +1,10 @@
 #include "FighterBase.h"
 
+namespace
+{
+	constexpr int kPushFrames = 6; // 押し戻しにかけるフレーム数
+}
+
 FighterBase::FighterBase():
     hp(100),
 	m_x(0.0f),
@@ -14,6 +19,8 @@ FighterBase::FighterBase():
 	m_jumpDir(0),
 	m_air(false),
 	m_isGuarding(false),
+	m_pushSpeed(0.0f),
+	m_pushFrames(0),
 	m_isFacingRight(true),
 	m_color(0),
 	m_prefix("p1_"),
@@ -28,7 +35,8 @@ FighterBase::FighterBase():
 	m_attackDamage(5),
 	m_attackW(40.0f),
 	m_attackH(30.0f),
-	m_attackOffsetY(20.0f)
+	m_attackOffsetY(20.0f),
+	m_attackPushBack(0.0f)
 {
 }
 
@@ -83,6 +91,17 @@ int FighterBase::GetHp() const
 bool FighterBase::IsGuarding() const
 {
 	return m_isGuarding;
+}
+
+float FighterBase::GetAttackPushBack() const
+{
+	return m_attackPushBack;
+}
+
+void FighterBase::StartPushBack(float distance, float dir)
+{
+	m_pushFrames = kPushFrames;
+	m_pushSpeed = dir * distance / kPushFrames;
 }
 
 void FighterBase::TakeDamage(int damage)

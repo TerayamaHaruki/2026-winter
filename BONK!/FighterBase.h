@@ -27,6 +27,10 @@ public:
 	int GetHp() const;
 	// ガード中かどうか
 	bool IsGuarding() const;
+	// 攻撃の押し戻し量(ガードされたとき、相手を何px押し戻すか)
+	float GetAttackPushBack() const;
+	// 押し戻しを始める(ガードした側に呼ぶ。dir: 右へ押すなら1、左へなら-1)
+	void StartPushBack(float distance, float dir);
 	// ダメージを受ける
 	void TakeDamage(int damage);
 	// 体の当たり判定の四角形を調べる
@@ -66,6 +70,9 @@ protected:
 	bool m_air;
 	// ガード中かどうか
 	bool m_isGuarding;
+	// 押し戻しの1フレームあたりの移動量と、残りフレーム
+	float m_pushSpeed;
+	int m_pushFrames;
 	// 右向きかどうか
 	bool m_isFacingRight;
 
@@ -87,4 +94,5 @@ protected:
 	float m_attackW;          // 判定の幅
 	float m_attackH;          // 判定の高さ
 	float m_attackOffsetY;    // 判定の高さ位置(体の上から何px下か)
+	float m_attackPushBack;   // この攻撃をガードされたとき、相手を押し戻すpx
 };

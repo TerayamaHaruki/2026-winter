@@ -5,6 +5,7 @@
 #include "PauseScene.h"
 #include "Input.h"
 #include <memory>
+#include "Game.h"
 
 namespace
 {
@@ -126,5 +127,28 @@ void GameScene::Draw()
     {
         DrawBox(1230 - m_player2->GetHp() * 4, 30, 1230, 50, GetColor(0, 255, 0), TRUE);
         DrawBox(830, 30, 1230, 50, GetColor(255, 255, 255), FALSE);
+    }
+    // ガード中かどうかの表示(確認用。左上に出す)
+    if (m_player1)
+    {
+        if (m_player1->IsGuarding() == true)
+        {
+            DrawString(10, 60, "1P GUARD: ON", GetColor(0, 200, 255));
+        }
+        else
+        {
+            DrawString(10, 60, "1P GUARD: OFF", GetColor(160, 160, 160));
+        }
+    }
+    if (m_player2)
+    {
+        if (m_player2->IsGuarding() == true)
+        {
+            DrawString(10, 80, "2P GUARD: ON", GetColor(0, 200, 255));
+        }
+        else
+        {
+            DrawString(10, 80, "2P GUARD: OFF", GetColor(160, 160, 160));
+        }
     }
 }
