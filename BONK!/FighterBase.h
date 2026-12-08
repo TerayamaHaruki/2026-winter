@@ -25,6 +25,8 @@ public:
 	// X座標とHPを調べる
 	float GetX() const;
 	int GetHp() const;
+	// ガード中かどうか
+	bool IsGuarding() const;
 	// ダメージを受ける
 	void TakeDamage(int damage);
 	// 体の当たり判定の四角形を調べる

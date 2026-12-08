@@ -20,12 +20,19 @@ namespace
 		float bl, bt, br, bb; // 相手の体の四角形
 		target.GetBodyBox(bl, bt, br, bb);
 
-		// 四角形どうしが重なっているか
-		if (al < br && ar > bl && at < bb && ab > bt)
-		{
-			target.TakeDamage(attacker.GetAttackDamage());
-			attacker.SetAttackHit(); // 同じ攻撃で何回も当たらないようにする
-		}
+        // 四角形どうしが重なっているか
+        if (al < br && ar > bl && at < bb && ab > bt)
+        {
+            if (target.IsGuarding() == true)
+            {
+                
+            }
+            else
+            {
+                target.TakeDamage(attacker.GetAttackDamage());
+            }
+            attacker.SetAttackHit(); // 同じ攻撃で何回も当たらないようにする
+        }
 	}
 }
 

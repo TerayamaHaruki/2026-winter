@@ -191,6 +191,17 @@ void Fighter1::Update(Input& input)
 		m_y = kGroundY - m_height;
 	}
 
+	// ガード
+	if (m_air == false && false && m_isAttacking == false && backPressed)
+	{
+		m_isGuarding = true;
+
+	}
+	else
+	{
+		m_isGuarding = false;
+	}
+
 	// 地上にいるときの移動(攻撃中は動けない) 
 	if (m_air == false && m_isAttacking == false && m_isCrouching == false)
 	{

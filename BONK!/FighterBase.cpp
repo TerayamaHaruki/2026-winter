@@ -80,6 +80,11 @@ int FighterBase::GetHp() const
 	return hp;
 }
 
+bool FighterBase::IsGuarding() const
+{
+	return m_isGuarding;
+}
+
 void FighterBase::TakeDamage(int damage)
 {
 	hp -= damage;
