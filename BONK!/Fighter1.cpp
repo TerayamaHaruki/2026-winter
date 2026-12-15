@@ -64,6 +64,23 @@ void Fighter1::Update(Input& input)
 	bool weakTriggered = input.IsTriggered(m_prefix + "weak");     // 押した瞬間
 	bool strongTriggered = input.IsTriggered(m_prefix + "strong"); // 押した瞬間
 
+	// 押し戻し(ガードされたあと、少しずつ後ろへ下がる)
+	if (m_pushFrames > 0)
+	{
+		m_x += m_pushSpeed;
+		m_pushFrames--;
+
+		// 画面の外には出ない
+		if (m_x < 0.0f)
+		{
+			m_x = 0.0f;
+		}
+		if (m_x + m_width > Game::kScreenWidth)
+		{
+			m_x = Game::kScreenWidth - m_width;
+		}
+	}
+
 	// 攻撃のフレームを進める 
 	if (m_isAttacking == true)
 	{
@@ -87,6 +104,7 @@ void Fighter1::Update(Input& input)
 		m_attackActiveEnd = 8;    // 8フレーム目の手前まで(3フレーム)
 		m_attackTotal = 20;       // 20フレームで終わる
 		m_attackDamage = 5;       // ダメージ
+		m_attackPushBack = 12.0f; // ガードされたとき、相手を押し戻す
 		m_attackW = 35.0f;        // 判定の幅
 		m_attackH = 25.0f;        // 判定の高さ
 		m_attackOffsetY = 20.0f;  // 体の上から20px下
@@ -104,6 +122,7 @@ void Fighter1::Update(Input& input)
 		m_attackActiveEnd = 16;   // 16フレーム目の手前まで(4フレーム)
 		m_attackTotal = 40;       // 40フレームで終わる(硬直が長い)
 		m_attackDamage = 10;      // ダメージ
+		m_attackPushBack = 24.0f; // ガードされたとき、相手を押し戻す
 		m_attackW = 50.0f;        // 判定の幅(長い)
 		m_attackH = 30.0f;        // 判定の高さ
 		m_attackOffsetY = 15.0f;  // 体の上から15px下
@@ -120,7 +139,8 @@ void Fighter1::Update(Input& input)
 		m_attackActiveStart = 4;  
 		m_attackActiveEnd = 7;    
 		m_attackTotal = 19;       
-		m_attackDamage = 4;       
+		m_attackDamage = 4; 
+		m_attackPushBack = 10.0f; // ガードされたとき、相手を押し戻す
 		m_attackW = 30.0f;        
 		m_attackH = 20.0f;        
 		m_attackOffsetY = 20.0f; 
@@ -137,6 +157,7 @@ void Fighter1::Update(Input& input)
 		m_attackActiveEnd = 14;
 		m_attackTotal = 35;
 		m_attackDamage = 8;
+		m_attackPushBack = 20.0f; // ガードされたとき、相手を押し戻す
 		m_attackW = 40.0f;
 		m_attackH = 25.0f;
 		m_attackOffsetY = 15.0f;
@@ -154,6 +175,7 @@ void Fighter1::Update(Input& input)
 		m_attackActiveEnd = 12;
 		m_attackTotal = 20;
 		m_attackDamage = 7;
+		m_attackPushBack = 8.0f; // ガードされたとき、相手を押し戻す
 		m_attackW = 30.0f;
 		m_attackH = 20.0f;
 		m_attackOffsetY = 45.0f;
@@ -170,6 +192,7 @@ void Fighter1::Update(Input& input)
 		m_attackActiveEnd = 16;
 		m_attackTotal = 30;
 		m_attackDamage = 12;
+		m_attackPushBack = 14.0f; // ガードされたとき、相手を押し戻す
 		m_attackW = 40.0f;
 		m_attackH = 25.0f;
 		m_attackOffsetY = 45.0f;

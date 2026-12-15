@@ -26,7 +26,33 @@ namespace
         {
             if (target.IsGuarding() == true)
             {
-                
+                // ガードされた: ダメージなし。攻撃した側が下がる
+                float dir = -1.0f; // 左へ下がる
+                if (target.GetX() < attacker.GetX())
+                {
+                    dir = 1.0f;    // 相手が左にいるなら、右へ下がる
+                }
+                float distance = attacker.GetAttackPushBack();
+                attacker.StartPushBack(distance, dir);
+
+                // 攻撃した側が、壁まで下がれる距離を調べる
+                float ml, mt, mr, mb; // 攻撃した側の体の四角形
+                attacker.GetBodyBox(ml, mt, mr, mb);
+                float room;
+                if (dir > 0.0f)
+                {
+                    room = Game::kScreenWidth - mr; // 右の壁まで
+                }
+                else
+                {
+                    room = ml;                      // 左の壁まで
+                }
+
+                // 下がりきれない分は、ガードした側が下がる
+                if (room < distance)
+                {
+                    target.StartPushBack(distance - room, -dir);
+                }
             }
             else
             {
