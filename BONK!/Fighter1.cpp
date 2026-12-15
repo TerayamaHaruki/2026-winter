@@ -113,6 +113,7 @@ void Fighter1::Update(Input& input)
 		m_attackTotal = 20;       // 20フレームで終わる
 		m_attackDamage = 5;       // ダメージ
 		m_attackPushBack = 12.0f; // ガードされたとき、相手を押し戻す
+		m_attackGuardStun = 12;   // ガード硬直
 		m_attackW = 35.0f;        // 判定の幅
 		m_attackH = 25.0f;        // 判定の高さ
 		m_attackOffsetY = 20.0f;  // 体の上から20px下
@@ -130,8 +131,8 @@ void Fighter1::Update(Input& input)
 		m_attackActiveEnd = 16;   // 16フレーム目の手前まで(4フレーム)
 		m_attackTotal = 40;       // 40フレームで終わる(硬直が長い)
 		m_attackDamage = 10;      // ダメージ
-		m_attackGuardStun = 18;   // ガード硬直
 		m_attackPushBack = 24.0f; // ガードされたとき、相手を押し戻す
+		m_attackGuardStun = 18;   // ガード硬直
 		m_attackW = 50.0f;        // 判定の幅(長い)
 		m_attackH = 30.0f;        // 判定の高さ
 		m_attackOffsetY = 15.0f;  // 体の上から15px下
