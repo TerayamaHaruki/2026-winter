@@ -21,6 +21,8 @@ FighterBase::FighterBase():
 	m_isGuarding(false),
 	m_pushSpeed(0.0f),
 	m_pushFrames(0),
+	m_attackGuardStun(0),
+	m_guardStun(0),
 	m_isFacingRight(true),
 	m_color(0),
 	m_prefix("p1_"),
@@ -102,6 +104,16 @@ void FighterBase::StartPushBack(float distance, float dir)
 {
 	m_pushFrames = kPushFrames;
 	m_pushSpeed = dir * distance / kPushFrames;
+}
+
+int FighterBase::GetAttackGuardStun() const
+{
+	return m_attackGuardStun;
+}
+
+void FighterBase::StartGuardStun(int frames)
+{
+	m_guardStun = frames;
 }
 
 void FighterBase::TakeDamage(int damage)

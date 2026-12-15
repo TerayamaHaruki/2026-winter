@@ -81,6 +81,14 @@ void Fighter1::Update(Input& input)
 		}
 	}
 
+	// ガード硬直中は、何もできない(ガードの姿勢のまま)
+	if (m_guardStun > 0)
+	{
+		m_guardStun--;
+		m_isGuarding = true;
+		return;
+	}
+
 	// 攻撃のフレームを進める 
 	if (m_isAttacking == true)
 	{
@@ -122,6 +130,7 @@ void Fighter1::Update(Input& input)
 		m_attackActiveEnd = 16;   // 16フレーム目の手前まで(4フレーム)
 		m_attackTotal = 40;       // 40フレームで終わる(硬直が長い)
 		m_attackDamage = 10;      // ダメージ
+		m_attackGuardStun = 18;   // ガード硬直
 		m_attackPushBack = 24.0f; // ガードされたとき、相手を押し戻す
 		m_attackW = 50.0f;        // 判定の幅(長い)
 		m_attackH = 30.0f;        // 判定の高さ
@@ -141,6 +150,7 @@ void Fighter1::Update(Input& input)
 		m_attackTotal = 19;       
 		m_attackDamage = 4; 
 		m_attackPushBack = 10.0f; // ガードされたとき、相手を押し戻す
+		m_attackGuardStun = 11;   // ガード硬直
 		m_attackW = 30.0f;        
 		m_attackH = 20.0f;        
 		m_attackOffsetY = 20.0f; 
@@ -158,6 +168,7 @@ void Fighter1::Update(Input& input)
 		m_attackTotal = 35;
 		m_attackDamage = 8;
 		m_attackPushBack = 20.0f; // ガードされたとき、相手を押し戻す
+		m_attackGuardStun = 16;   // ガード硬直
 		m_attackW = 40.0f;
 		m_attackH = 25.0f;
 		m_attackOffsetY = 15.0f;
@@ -176,6 +187,7 @@ void Fighter1::Update(Input& input)
 		m_attackTotal = 20;
 		m_attackDamage = 7;
 		m_attackPushBack = 8.0f; // ガードされたとき、相手を押し戻す
+		m_attackGuardStun = 10;   // ガード硬直
 		m_attackW = 30.0f;
 		m_attackH = 20.0f;
 		m_attackOffsetY = 45.0f;
@@ -193,6 +205,7 @@ void Fighter1::Update(Input& input)
 		m_attackTotal = 30;
 		m_attackDamage = 12;
 		m_attackPushBack = 14.0f; // ガードされたとき、相手を押し戻す
+		m_attackGuardStun = 14;   // ガード硬直
 		m_attackW = 40.0f;
 		m_attackH = 25.0f;
 		m_attackOffsetY = 45.0f;

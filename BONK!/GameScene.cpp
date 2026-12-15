@@ -27,6 +27,7 @@ namespace
             if (target.IsGuarding() == true)
             {
                 // ガードされた: ダメージなし。攻撃した側が下がる
+                target.StartGuardStun(attacker.GetAttackGuardStun());
                 float dir = -1.0f; // 左へ下がる
                 if (target.GetX() < attacker.GetX())
                 {

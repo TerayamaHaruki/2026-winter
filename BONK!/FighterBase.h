@@ -31,6 +31,10 @@ public:
 	float GetAttackPushBack() const;
 	// 押し戻しを始める(ガードした側に呼ぶ。dir: 右へ押すなら1、左へなら-1)
 	void StartPushBack(float distance, float dir);
+	// 攻撃のガード硬直(ガードされたとき、相手を何フレーム動けなくするか)
+	int GetAttackGuardStun() const;
+	// ガード硬直を始める(ガードした側に呼ぶ)
+	void StartGuardStun(int frames);
 	// ダメージを受ける
 	void TakeDamage(int damage);
 	// 体の当たり判定の四角形を調べる
@@ -73,6 +77,10 @@ protected:
 	// 押し戻しの1フレームあたりの移動量と、残りフレーム
 	float m_pushSpeed;
 	int m_pushFrames;
+	// この攻撃をガードされたとき、相手を動けなくするフレーム数
+	int  m_attackGuardStun;   
+	// ガード硬直の残りフレーム
+	int m_guardStun;           
 	// 右向きかどうか
 	bool m_isFacingRight;
 
