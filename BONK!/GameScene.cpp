@@ -10,12 +10,12 @@
 namespace
 {
 	// attackerの攻撃がtargetに当たっているか調べて、当たっていればダメージを与える
-	void CheckAttackHit(FighterBase& attacker, FighterBase& target)
+	bool CheckAttackHit(FighterBase& attacker, FighterBase& target)
 	{
 		float al, at, ar, ab; // 攻撃判定の四角形
 		if (attacker.GetAttackBox(al, at, ar, ab) == false)
 		{
-			return; // 判定が出ていない
+			return false; // 判定が出ていない
 		}
 
 		float bl, bt, br, bb; // 相手の体の四角形
@@ -60,13 +60,16 @@ namespace
                 target.TakeDamage(attacker.GetAttackDamage());
             }
             attacker.SetAttackHit(); // 同じ攻撃で何回も当たらないようにする
+			return true;
         }
+        return false;
 	}
 }
 
 GameScene::GameScene(SceneController& controller)
-    : Scene(controller)
-    , m_frameCount(0)
+    : Scene(controller),
+    m_frameCount(0),
+    m_hitStop(0)
 {
     // シーンが作られたときに、プレイヤーなどを準備する
     Init();
@@ -80,6 +83,7 @@ GameScene::~GameScene()
 void GameScene::Init()
 {
     m_frameCount = 0;
+    m_hitStop = 0;
     m_stage.Init();
     // プレイヤー生成
     m_player1 = std::make_unique<Fighter1>();
@@ -118,6 +122,13 @@ void GameScene::Update(Input& input)
 
     if (m_player1 && m_player2)
     {
+        // ヒットストップ中は、2人とも動かさない
+        if (m_hitStop > 0)
+        {
+            m_hitStop--;
+            return;
+        }
+
         // 相手のほうを向く
         m_player1->FaceTo(m_player2->GetX());
         m_player2->FaceTo(m_player1->GetX());
@@ -126,8 +137,14 @@ void GameScene::Update(Input& input)
         m_player2->Update(input);
 
         // 攻撃が当たったか調べる
-        CheckAttackHit(*m_player1, *m_player2);
-        CheckAttackHit(*m_player2, *m_player1);
+        bool hit1 = CheckAttackHit(*m_player1, *m_player2);
+        bool hit2 = CheckAttackHit(*m_player2, *m_player1);
+
+        // 当たったら、ゲームを少し止める
+        if (hit1 == true || hit2 == true)
+        {
+            m_hitStop = 3; // 何フレームストップするか
+        }
     }
 }
 

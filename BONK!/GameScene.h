@@ -21,6 +21,7 @@ public:
 
 private:
     int m_frameCount;
+    int m_hitStop;  // ヒットストップの残りフレーム
 
     // プレイヤー管理
     std::unique_ptr<FighterBase> m_player1;
