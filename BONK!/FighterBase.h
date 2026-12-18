@@ -35,6 +35,12 @@ public:
 	int GetAttackGuardStun() const;
 	// ガード硬直を始める(ガードした側に呼ぶ)
 	void StartGuardStun(int frames);
+	// ダウン中かどうか
+	bool IsDown() const;
+	// この攻撃が当たると、相手がダウンさせるか
+	bool GetAttackKnockDown() const;
+	// ダウンさせられる(dir:右へ飛ばすなら1、左へなら-1)
+	void StartDown(float dir);
 	// ダメージを受ける
 	void TakeDamage(int damage);
 	// 体の当たり判定の四角形を調べる
@@ -89,6 +95,10 @@ protected:
 	// 入力の名前の頭("p1_"か"p2_")
 	std::string m_prefix;
 	bool m_isCrouching;
+	bool m_isCrouching;
+	// ダウン
+	bool m_isDown;      // ダウン中かどうか
+	int  m_downFrame;   // ダウンして何フレーム経ったか
 
 	// 攻撃
 	bool m_isAttacking;     // 攻撃中かどうか
@@ -103,4 +113,5 @@ protected:
 	float m_attackH;          // 判定の高さ
 	float m_attackOffsetY;    // 判定の高さ位置(体の上から何px下か)
 	float m_attackPushBack;   // この攻撃をガードされたとき、相手を押し戻すpx
+	bool  m_attackKnockdown;  // この攻撃が当たると、相手をダウンさせるか
 };

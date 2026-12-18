@@ -27,6 +27,8 @@ FighterBase::FighterBase():
 	m_color(0),
 	m_prefix("p1_"),
 	m_isCrouching(false),
+	m_isDown(false),
+	m_downFrame(0),
 	m_isAttacking(false),
 	m_attackFrame(0),
 	m_attackHit(false),
@@ -38,7 +40,8 @@ FighterBase::FighterBase():
 	m_attackW(40.0f),
 	m_attackH(30.0f),
 	m_attackOffsetY(20.0f),
-	m_attackPushBack(0.0f)
+	m_attackPushBack(0.0f),
+	m_attackKnockdown(false)
 {
 }
 
@@ -114,6 +117,35 @@ int FighterBase::GetAttackGuardStun() const
 void FighterBase::StartGuardStun(int frames)
 {
 	m_guardStun = frames;
+}
+
+bool FighterBase::IsDown() const
+{
+	return m_isDown;
+}
+
+bool FighterBase::GetAttackKnockdown() const
+{
+	return m_attackKnockdown;
+}
+
+void FighterBase::StartDown(float dir)
+{
+	if (m_air == true)
+	{
+		return; // 空中の相手は、今はダウンさせない
+	}
+	m_isDown = true;
+	m_downFrame = 0;
+
+	// やっていたことを、全部やめる
+	m_isAttacking = false;
+	m_isCrouching = false;
+	m_isGuarding = false;
+	m_guardStun = 0;
+
+	// 後ろへ飛ばされる(押し戻しの仕組みを使う)
+	StartPushBack(40.0f, dir);
 }
 
 void FighterBase::TakeDamage(int damage)
