@@ -84,6 +84,23 @@ void Fighter1::Update(Input& input)
 	// ガード硬直中は、何もできない(ガードの姿勢のまま)
 	if (m_guardStun > 0)
 	{
+		// ダウン中は、何もできない(寝たまま。時間が来たら起き上がる)
+		if (m_isDown == true)
+		{
+			m_downFrame++;
+			if (m_downFrame >= kDownFrames)
+			{
+				// 起き上がる
+				m_isDown = false;
+				m_height = kStandHeight;
+			}
+			else
+			{
+				m_height = kDownHeight;
+			}
+			m_y = kGroundY - m_height; // 足元が床に付くようにする
+			return;
+		}
 		m_guardStun--;
 		m_isGuarding = true;
 		return;
@@ -151,6 +168,7 @@ void Fighter1::Update(Input& input)
 		m_attackTotal = 19;       
 		m_attackDamage = 4; 
 		m_attackPushBack = 10.0f; // ガードされたとき、相手を押し戻す
+		m_attackKnockdown = false;   // ダウンさせるか
 		m_attackGuardStun = 11;   // ガード硬直
 		m_attackW = 30.0f;        
 		m_attackH = 20.0f;        
@@ -169,6 +187,7 @@ void Fighter1::Update(Input& input)
 		m_attackTotal = 35;
 		m_attackDamage = 8;
 		m_attackPushBack = 20.0f; // ガードされたとき、相手を押し戻す
+		m_attackKnockdown = true;   // ダウンさせるか
 		m_attackGuardStun = 16;   // ガード硬直
 		m_attackW = 40.0f;
 		m_attackH = 25.0f;
@@ -188,6 +207,7 @@ void Fighter1::Update(Input& input)
 		m_attackTotal = 20;
 		m_attackDamage = 7;
 		m_attackPushBack = 8.0f; // ガードされたとき、相手を押し戻す
+		m_attackKnockdown = false;   // ダウンさせるか
 		m_attackGuardStun = 10;   // ガード硬直
 		m_attackW = 30.0f;
 		m_attackH = 20.0f;
@@ -206,6 +226,7 @@ void Fighter1::Update(Input& input)
 		m_attackTotal = 30;
 		m_attackDamage = 12;
 		m_attackPushBack = 14.0f; // ガードされたとき、相手を押し戻す
+		m_attackKnockdown = true;   // ダウンさせるか
 		m_attackGuardStun = 14;   // ガード硬直
 		m_attackW = 40.0f;
 		m_attackH = 25.0f;
