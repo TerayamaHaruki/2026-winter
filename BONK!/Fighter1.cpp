@@ -8,6 +8,8 @@ namespace
 	constexpr float kGroundY = 500.0f; // 床の高さ
 	constexpr float kStandHeight = 80.0f;   // 立っているときの高さ
 	constexpr float kCrouchHeight = 50.0f;  // しゃがんだときの高さ
+	constexpr float kDownHeight = 30.0f;    // ダウンしているときの高さ
+	constexpr int kDownFrames = 50;         // ダウンから起き上がるまでのフレーム数
 }
 
 Fighter1::Fighter1()
@@ -84,25 +86,26 @@ void Fighter1::Update(Input& input)
 	// ガード硬直中は、何もできない(ガードの姿勢のまま)
 	if (m_guardStun > 0)
 	{
-		// ダウン中は、何もできない(寝たまま。時間が来たら起き上がる)
-		if (m_isDown == true)
-		{
-			m_downFrame++;
-			if (m_downFrame >= kDownFrames)
-			{
-				// 起き上がる
-				m_isDown = false;
-				m_height = kStandHeight;
-			}
-			else
-			{
-				m_height = kDownHeight;
-			}
-			m_y = kGroundY - m_height; // 足元が床に付くようにする
-			return;
-		}
 		m_guardStun--;
 		m_isGuarding = true;
+		return;
+	}
+
+	// ダウン中は、何もできない(寝たまま。時間が来たら起き上がる)
+	if (m_isDown == true)
+	{
+		m_downFrame++;
+		if (m_downFrame >= kDownFrames)
+		{
+			// 起き上がる
+			m_isDown = false;
+			m_height = kStandHeight;
+		}
+		else
+		{
+			m_height = kDownHeight;
+		}
+		m_y = kGroundY - m_height; // 足元が床に付くようにする
 		return;
 	}
 
@@ -130,6 +133,7 @@ void Fighter1::Update(Input& input)
 		m_attackTotal = 20;       // 20フレームで終わる
 		m_attackDamage = 5;       // ダメージ
 		m_attackPushBack = 12.0f; // ガードされたとき、相手を押し戻す
+		m_attackKnockdown = false;// ダウンさせるか
 		m_attackGuardStun = 12;   // ガード硬直
 		m_attackW = 35.0f;        // 判定の幅
 		m_attackH = 25.0f;        // 判定の高さ
@@ -149,6 +153,7 @@ void Fighter1::Update(Input& input)
 		m_attackTotal = 40;       // 40フレームで終わる(硬直が長い)
 		m_attackDamage = 10;      // ダメージ
 		m_attackPushBack = 24.0f; // ガードされたとき、相手を押し戻す
+		m_attackKnockdown = true; // ダウンさせるか
 		m_attackGuardStun = 18;   // ガード硬直
 		m_attackW = 50.0f;        // 判定の幅(長い)
 		m_attackH = 30.0f;        // 判定の高さ

@@ -38,7 +38,7 @@ public:
 	// ダウン中かどうか
 	bool IsDown() const;
 	// この攻撃が当たると、相手がダウンさせるか
-	bool GetAttackKnockDown() const;
+	bool GetAttackKnockdown() const;
 	// ダウンさせられる(dir:右へ飛ばすなら1、左へなら-1)
 	void StartDown(float dir);
 	// ダメージを受ける
@@ -94,7 +94,6 @@ protected:
 	int m_color;
 	// 入力の名前の頭("p1_"か"p2_")
 	std::string m_prefix;
-	bool m_isCrouching;
 	bool m_isCrouching;
 	// ダウン
 	bool m_isDown;      // ダウン中かどうか

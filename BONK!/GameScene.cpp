@@ -73,6 +73,7 @@ namespace
                         dir = 1.0f;    // 相手が右にいるなら、右へ飛ばす
                     }
                     target.StartDown(dir);
+                }
             }
             attacker.SetAttackHit(); // 同じ攻撃で何回も当たらないようにする
 			return true;
