@@ -9,6 +9,7 @@ FighterBase::FighterBase():
     hp(100),
 	m_x(0.0f),
 	m_y(0.0f),
+	m_vx(0.0f),
 	m_gravity(0.5f),
 	m_vy(0.0f),
 	m_width(0.0f),
@@ -146,6 +147,31 @@ void FighterBase::StartDown(float dir)
 
 	// 後ろへ飛ばされる(押し戻しの仕組みを使う)
 	StartPushBack(40.0f, dir);
+}
+
+void FighterBase::StartLaunch(float dir)
+{
+	// すでに空中なら浮かせない
+	if (m_air == true || m_isDown == true)
+	{
+		return;
+	}
+
+	// 空中状態にする
+	m_air = true;
+
+	// 上方向と横方向に速度を与える
+	m_vy = -12.0f;
+	m_vx = dir * 5.0f;
+
+	// ジャンプ移動との区別
+	m_jumpDir = 0;
+
+	// 攻撃やガードを解除
+	m_isAttacking = false;
+	m_isCrouching = false;
+	m_isGuarding = false;
+	m_guardStun = 0;
 }
 
 void FighterBase::TakeDamage(int damage)
