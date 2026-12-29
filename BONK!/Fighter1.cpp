@@ -192,7 +192,8 @@ void Fighter1::Update(Input& input)
 		m_attackTotal = 35;
 		m_attackDamage = 8;
 		m_attackPushBack = 20.0f; // ガードされたとき、相手を押し戻す
-		m_attackKnockdown = true;   // ダウンさせるか
+		m_attackKnockdown = false; // ダウンさせるか
+		m_attackLaunch = true;  
 		m_attackGuardStun = 16;   // ガード硬直
 		m_attackW = 40.0f;
 		m_attackH = 25.0f;
