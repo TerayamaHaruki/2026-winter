@@ -134,6 +134,7 @@ void Fighter1::Update(Input& input)
 		m_attackDamage = 5;       // ダメージ
 		m_attackPushBack = 12.0f; // ガードされたとき、相手を押し戻す
 		m_attackKnockdown = false;// ダウンさせるか
+		m_attackLaunch = false;
 		m_attackGuardStun = 12;   // ガード硬直
 		m_attackW = 35.0f;        // 判定の幅
 		m_attackH = 25.0f;        // 判定の高さ
@@ -154,6 +155,7 @@ void Fighter1::Update(Input& input)
 		m_attackDamage = 10;      // ダメージ
 		m_attackPushBack = 24.0f; // ガードされたとき、相手を押し戻す
 		m_attackKnockdown = true; // ダウンさせるか
+		m_attackLaunch = false;
 		m_attackGuardStun = 18;   // ガード硬直
 		m_attackW = 50.0f;        // 判定の幅(長い)
 		m_attackH = 30.0f;        // 判定の高さ
@@ -174,6 +176,7 @@ void Fighter1::Update(Input& input)
 		m_attackDamage = 4; 
 		m_attackPushBack = 10.0f; // ガードされたとき、相手を押し戻す
 		m_attackKnockdown = false;   // ダウンさせるか
+		m_attackLaunch = false;
 		m_attackGuardStun = 11;   // ガード硬直
 		m_attackW = 30.0f;        
 		m_attackH = 20.0f;        
@@ -214,6 +217,7 @@ void Fighter1::Update(Input& input)
 		m_attackDamage = 7;
 		m_attackPushBack = 8.0f; // ガードされたとき、相手を押し戻す
 		m_attackKnockdown = false;   // ダウンさせるか
+		m_attackLaunch = false;
 		m_attackGuardStun = 10;   // ガード硬直
 		m_attackW = 30.0f;
 		m_attackH = 20.0f;
@@ -233,6 +237,7 @@ void Fighter1::Update(Input& input)
 		m_attackDamage = 12;
 		m_attackPushBack = 14.0f; // ガードされたとき、相手を押し戻す
 		m_attackKnockdown = true;   // ダウンさせるか
+		m_attackLaunch = false;
 		m_attackGuardStun = 14;   // ガード硬直
 		m_attackW = 40.0f;
 		m_attackH = 25.0f;
