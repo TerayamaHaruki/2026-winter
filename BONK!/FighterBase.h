@@ -41,6 +41,8 @@ public:
 	bool GetAttackKnockdown() const;
 	// ダウンさせられる(dir:右へ飛ばすなら1、左へなら-1)
 	void StartDown(float dir);
+	// 相手を浮かせる
+	void StartLaunch(float dir);
 	// ダメージを受ける
 	void TakeDamage(int damage);
 	// 体の当たり判定の四角形を調べる
@@ -62,6 +64,8 @@ protected:
 	// 座標
 	float m_x;
 	float m_y;
+	// 横方向の速度
+	float m_vx;
 	// 重力
 	float m_gravity;
 	// 縦方向の速度(上向きがマイナス)
