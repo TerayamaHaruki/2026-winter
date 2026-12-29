@@ -130,6 +130,11 @@ bool FighterBase::GetAttackKnockdown() const
 	return m_attackKnockdown;
 }
 
+bool FighterBase::GetAttackLaunch() const
+{
+	return m_attackLaunch;
+}
+
 void FighterBase::StartDown(float dir)
 {
 	if (m_air == true)
