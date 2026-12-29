@@ -42,7 +42,8 @@ FighterBase::FighterBase():
 	m_attackH(30.0f),
 	m_attackOffsetY(20.0f),
 	m_attackPushBack(0.0f),
-	m_attackKnockdown(false)
+	m_attackKnockdown(false),
+	m_attackLaunch(false)
 {
 }
 
