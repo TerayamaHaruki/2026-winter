@@ -64,14 +64,29 @@ namespace
             else
             {
                 target.TakeDamage(attacker.GetAttackDamage());
-                // ダウンさせる攻撃なら、相手を飛ばして、寝かせる
-                if (attacker.GetAttackKnockdown() == true)
+
+                // 浮かせる攻撃なら
+                if (attacker.GetAttackLaunch() == true)
                 {
-                    float dir = -1.0f; // 左へ飛ばす
+                    float dir = -1.0f;
+
                     if (target.GetX() > attacker.GetX())
                     {
-                        dir = 1.0f;    // 相手が右にいるなら、右へ飛ばす
+                        dir = 1.0f;
                     }
+
+                    target.StartLaunch(dir);
+                }
+                // ダウンさせる攻撃なら
+                else if (attacker.GetAttackKnockdown() == true)
+                {
+                    float dir = -1.0f;
+
+                    if (target.GetX() > attacker.GetX())
+                    {
+                        dir = 1.0f;
+                    }
+
                     target.StartDown(dir);
                 }
             }
