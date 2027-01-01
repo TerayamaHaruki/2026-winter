@@ -30,6 +30,7 @@ FighterBase::FighterBase():
 	m_isCrouching(false),
 	m_isDown(false),
 	m_downFrame(0),
+	m_isKnockback(false),
 	m_isAttacking(false),
 	m_attackFrame(0),
 	m_attackHit(false),
