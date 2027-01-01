@@ -104,6 +104,7 @@ protected:
 	// ダウン
 	bool m_isDown;      // ダウン中かどうか
 	int  m_downFrame;   // ダウンして何フレーム経ったか
+	bool m_isKnockback; // 吹き飛び中かどうか
 
 	// 攻撃
 	bool m_isAttacking;     // 攻撃中かどうか
